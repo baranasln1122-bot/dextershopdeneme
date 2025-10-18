@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Passenger Shop - Dexter Koleksiyonu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .blood-drip {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(to bottom, #8b0000, transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #8b0000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #8b0000;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8b0000;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #8b0000;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #8b0000;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .products {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid #2a0000;
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #8b0000;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1a1a1a, #2a0000);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blood-splatter {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .blood-splatter {
+            opacity: 1;
+        }
+
+        .product-name {
+            font-size: 20px;
+            color: #ff6666;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 24px;
+            color: #8b0000;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #8b0000, #5a0000);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart:hover {
+            background: linear-gradient(135deg, #a00000, #700000);
+            transform: scale(1.05);
+        }
+
+        .add-to-cart:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 2px solid #8b0000;
+            text-align: center;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #8b0000;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blood-drip"></div>
+
+    <header>
+        <nav>
+            <div class="logo">🔪 DARK PASSENGER</div>
+            <ul class="nav-links">
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#products">Ürünler</a></li>
+                <li><a href="#about">Hakkında</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+            <div class="cart-icon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Tonight's The Night</h1>
+        <p>"I'm not the monster he wanted me to be. So I'm neither man nor beast. I'm something new entirely."</p>
+    </section>
+
+    <section class="products" id="products">
+        <div class="product-card" onclick="addToCart('Dexter Tişört')">
+            <div class="product-image">
+                👕
+                <div class="blood-splatter" style="top: 20%; left: 30%;"></div>
+                <div class="blood-splatter" style="bottom: 10%; right: 20%;"></div>
+            </div>
+            <div class="product-name">Dark Passenger T-Shirt</div>
+            <div class="product-desc">Kan sıçraması deseni ile özel tasarım siyah tişört</div>
+            <div class="product-price">₺299</div>
+            <button class="add-to-cart">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card" onclick="addToCart('Dexter Hoodie')">
+            <div class="product-image">
+                🧥
+                <div class="blood-splatter" style="top: 40%; left: 50%;"></div>
+            </div>
+            <div class="product-name">Kill Room Hoodie</div>
+            <div class="product-desc">Plastik örtü desenli premium kapüşonlu sweatshirt</div>
+            <div class="product-price">₺499</div>
+            <button class="add-to-cart">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card" onclick="addToCart('Kupa')">
+            <div class="product-image">
+                ☕
+                <div class="blood-splatter" style="top: 30%; right: 30%;"></div>
+            </div>
+            <div class="product-name">Blood Slide Kupa</div>
+            <div class="product-desc">"Tonight's the night" yazılı özel kupa bardak</div>
+            <div class="product-price">₺149</div>
+            <button class="add-to-cart">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card" onclick="addToCart('Poster')">
+            <div class="product-image">
+                🖼️
+                <div class="blood-splatter" style="top: 50%; left: 40%;"></div>
+            </div>
+            <div class="product-name">Miami Metro Poster</div>
+            <div class="product-desc">Vintage stil Dexter serisi posteri (50x70cm)</div>
+            <div class="product-price">₺199</div>
+            <button class="add-to-cart">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card" onclick="addToCart('Anahtarlık')">
+            <div class="product-image">
+                🔑
+                <div class="blood-splatter" style="bottom: 30%; left: 50%;"></div>
+            </div>
+            <div class="product-name">Dexter Anahtarlık</div>
+            <div class="product-desc">Kan damlası şekilli metal anahtarlık</div>
+            <div class="product-price">₺79</div>
+            <button class="add-to-cart">Sepete Ekle</button>
+        </div>
+
+        <div class="product-card" onclick="addToCart('Notebook')">
+            <div class="product-image">
+                📓
+                <div class="blood-splatter" style="top: 20%; left: 60%;"></div>
+            </div>
+            <div class="product-name">Kill List Notebook</div>
+            <div class="product-desc">Deri ciltli özel tasarım defter</div>
+            <div class="product-price">₺249</div>
+            <button class="add-to-cart">Sepete Ekle</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Dark Passenger Shop. Tüm hakları saklıdır.</p>
+        <p class="quote">"We all make rules for ourselves. It's these rules that help define who we are."</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            // Kan efekti için geçici animasyon
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.transform = 'scale(1.3)';
+            cartIcon.style.color = '#ff0000';
+            
+            setTimeout(() => {
+                cartIcon.style.transform = 'scale(1)';
+                cartIcon.style.color = '#e0e0e0';
+            }, 300);
+
+            // Bildirim
+            alert(`"${productName}" sepete eklendi! 🔪`);
+        }
+
+        // Paralaks efekti için blood drip
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const bloodDrip = document.querySelector('.blood-drip');
+            bloodDrip.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
